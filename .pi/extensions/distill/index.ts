@@ -95,6 +95,7 @@ export default function (pi: ExtensionAPI) {
       };
       updateCountdown();
       countdownHandle = setInterval(updateCountdown, 1000);
+      countdownHandle.unref();
     }
 
     intervalHandle = setInterval(
@@ -111,6 +112,7 @@ export default function (pi: ExtensionAPI) {
       },
       intervalMs,
     );
+    intervalHandle.unref();
   });
 
   pi.on("session_shutdown", async () => {
@@ -175,6 +177,7 @@ export default function (pi: ExtensionAPI) {
             theme.fg("dim", ` distill ${elapsed}s`),
         );
       }, 1000);
+      timerHandle.unref();
     }
 
     // Fork the session to a temp directory so the subprocess
