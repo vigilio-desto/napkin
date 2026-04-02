@@ -74,6 +74,9 @@ export async function daily(opts: OutputOptions & { vault?: string }) {
       const templatePath = path.join(v.path, `${config.template}.md`);
       if (fs.existsSync(templatePath)) {
         content = fs.readFileSync(templatePath, "utf-8");
+        // Substitute {{date}} with formatted date (Obsidian template syntax)
+        const dateStr = formatDate(new Date(), config.format);
+        content = content.replace(/\{\{date\}\}/g, dateStr);
       }
     }
     fs.writeFileSync(fullPath, content);
